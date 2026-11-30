@@ -3,6 +3,8 @@
    Modify this file to change what's displayed in the prototype.
    ───────────────────────────────────────────────────────────────────────────── */
 
+const BASE = import.meta.env.BASE_URL // '/' en dev, '/template-orga-figma/' en prod
+
 export const myWorkspaces = [
   {
     id: 'lbc-groupe',
@@ -10,18 +12,18 @@ export const myWorkspaces = [
     members: 49,
     teams: 8,
     isStarred: false,
-    avatar: '/assets/img_21.png',
+    avatar: `${BASE}assets/img_21.png`,
   },
 ]
 
 export const otherWorkspaces = [
-  { id: 'adevinta-brand', name: 'Adevinta Brand', members: 0,  teams: 1,  avatar: '/assets/img_08.png' },
-  { id: 'archive',        name: 'Archive',         members: 0,  teams: 18, avatar: '/assets/img_07.png' },
-  { id: 'core-tools',     name: 'Core tools',      members: 0,  teams: 4,  avatar: '/assets/img_06.png' },
-  { id: 'kijiji',         name: 'Kijiji',           members: 0,  teams: 2,  avatar: '/assets/img_05.png' },
-  { id: 'marktplaats',    name: 'Marktplaats',      members: 7,  teams: 0,  avatar: '/assets/img_04.png' },
-  { id: 'mobile',         name: 'Mobile',           members: 1,  teams: 1,  avatar: '/assets/img_03.png' },
-  { id: 'subito',         name: 'Subito',           members: 5,  teams: 0,  avatar: '/assets/img_02.png' },
+  { id: 'adevinta-brand', name: 'Adevinta Brand', members: 0,  teams: 1,  avatar: `${BASE}assets/img_08.png` },
+  { id: 'archive',        name: 'Archive',         members: 0,  teams: 18, avatar: `${BASE}assets/img_07.png` },
+  { id: 'core-tools',     name: 'Core tools',      members: 0,  teams: 4,  avatar: `${BASE}assets/img_06.png` },
+  { id: 'kijiji',         name: 'Kijiji',           members: 0,  teams: 2,  avatar: `${BASE}assets/img_05.png` },
+  { id: 'marktplaats',    name: 'Marktplaats',      members: 7,  teams: 0,  avatar: `${BASE}assets/img_04.png` },
+  { id: 'mobile',         name: 'Mobile',           members: 1,  teams: 1,  avatar: `${BASE}assets/img_03.png` },
+  { id: 'subito',         name: 'Subito',           members: 5,  teams: 0,  avatar: `${BASE}assets/img_02.png` },
 ]
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -152,7 +154,7 @@ function makeFolders(teamId, entries) {
     return {
       name: name ?? nameSet[i % nameSet.length],
       updatedAgo: ages[Math.floor(seededRand(seed + i)() * ages.length)],
-      thumbs: thumbs.map(n => `/assets/folder_img_${String(n).padStart(2,'0')}.${ext(n)}`),
+      thumbs: thumbs.map(n => `${BASE}assets/folder_img_${String(n).padStart(2,'0')}.${ext(n)}`),
     }
   })
 }
@@ -192,7 +194,7 @@ function makeFiles(teamId, folderIdx, count, explicitNames) {
         isFolder: true,
         name: item.name,
         updatedAgo: ages[Math.floor(seededRand(seed + i * 3)() * ages.length)],
-        thumbs: thumbs.map(n => `/assets/folder_img_${String(n).padStart(2,'0')}.${ext(n)}`),
+        thumbs: thumbs.map(n => `${BASE}assets/folder_img_${String(n).padStart(2,'0')}.${ext(n)}`),
         children: makeFiles(teamId, folderIdx * 100 + i + 1, item.files.length, item.files),
       }
     }
@@ -203,7 +205,7 @@ function makeFiles(teamId, folderIdx, count, explicitNames) {
       name: item ?? nameSet[i % nameSet.length],
       type: FILE_TYPES[typeIdx],
       typeIcon: FILE_TYPE_ICONS[FILE_TYPES[typeIdx]],
-      thumb: `/assets/Cover File blank.png`,
+      thumb: `${BASE}assets/Cover File blank.png`,
       coverTitle: true,
       bg: BG_COLORS[bgIdx],
       updatedAgo: ages[Math.floor(seededRand(seed + i * 3)() * ages.length)],
@@ -225,11 +227,11 @@ export const folderFiles = Object.fromEntries(
 export const workspaceTeams = {
   'lbc-groupe': [
     { id: 'designops-lbc',   name: '🎨 Visual Design', members: 8,  isJoined: false,  isStarred: false,  letter: 'D', letterBg: '#f24822' },
-    { id: 'largus-refonte',  name: "L'argus - Refonte site web", members: 3,  isJoined: false, isStarred: false, letter: null, letterBg: null, avatar: '/assets/team_largus.png' },
+    { id: 'largus-refonte',  name: "L'argus - Refonte site web", members: 3,  isJoined: false, isStarred: false, letter: null, letterBg: null, avatar: `${BASE}assets/team_largus.png` },
     { id: 'lbc-ops',         name: 'LBC OPS',                 members: 5,  isJoined: false, isStarred: false, letter: 'L', letterBg: '#3b82f6' },
-    { id: 'leboncoin',       name: 'leboncoin',               members: 35, isJoined: false,  isStarred: false,  letter: null, letterBg: null, avatar: '/assets/team_leboncoin.png' },
+    { id: 'leboncoin',       name: 'leboncoin',               members: 35, isJoined: false,  isStarred: false,  letter: null, letterBg: null, avatar: `${BASE}assets/team_leboncoin.png` },
     { id: 'mb-diffusion',    name: 'MB diffusion',            members: 3,  isJoined: false, isStarred: false, letter: 'M', letterBg: '#22c55e' },
-    { id: 'mim',             name: 'MIM',                     members: 4,  isJoined: false, isStarred: false, letter: null, letterBg: null, avatar: '/assets/team_mim.png' },
+    { id: 'mim',             name: 'MIM',                     members: 4,  isJoined: false, isStarred: false, letter: null, letterBg: null, avatar: `${BASE}assets/team_mim.png` },
     { id: 'pvo2',            name: 'PVO2',                    members: 2,  isJoined: false, isStarred: false, letter: 'P', letterBg: '#a855f7' },
     { id: 'studio-crea',     name: 'Studio Crea',             members: 4,  isJoined: false, isStarred: false, letter: 'S', letterBg: '#ec4899' },
   ],
