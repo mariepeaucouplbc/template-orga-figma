@@ -4,6 +4,9 @@ import lbcTemplate from './lbc-workspace.html?raw'
 import lbcFolderTemplate from './lbc-folder.html?raw'
 import lbcFilesTemplate from './lbc-files.html?raw'
 
+const _BASE = import.meta.env.BASE_URL
+const _fix = s => s.replaceAll('/assets/', `${_BASE}assets/`)
+
 /* ─── SVG icons ────────────────────────────────────────────────────────────── */
 
 function starIcon(filled) {
@@ -374,7 +377,7 @@ function renderFilesPage(team, folderIdx, subIdx = null) {
   const folder = (teamFolders[team.id] ?? [])[folderIdx]
   if (!folder) return
   const sub = subIdx == null ? null : folderItems(team.id, folderIdx, null)[subIdx]
-  container.innerHTML = lbcFilesTemplate.replace('{{FOLDER_NAME}}', sub ? `${folder.name} / ${sub.name}` : folder.name)
+  container.innerHTML = _fix(lbcFilesTemplate).replace('{{FOLDER_NAME}}', sub ? `${folder.name} / ${sub.name}` : folder.name)
   wireHomeButton(container)
   // patch team name in breadcrumb back-button span
   const teamBackSpan = container.querySelector('#proto-team-back-name')
@@ -426,7 +429,7 @@ function wireHomeButton(container) {
 function renderHome() {
   const container = getContainer()
   if (!container) return
-  container.innerHTML = homeTemplate
+  container.innerHTML = _fix(homeTemplate)
   wireHomeButton(container)
   const root = document.getElementById('workspace-list-root')
   if (!root) return
@@ -441,7 +444,7 @@ function renderHome() {
 function renderWorkspacePage(ws) {
   const container = getContainer()
   if (!container) return
-  container.innerHTML = lbcTemplate
+  container.innerHTML = _fix(lbcTemplate)
   wireHomeButton(container)
   const root = document.getElementById('workspace-list-root')
   if (root) root.innerHTML = renderTeamsList(ws)
@@ -460,7 +463,7 @@ function renderTeamPage(team) {
     // Use a data-URI style placeholder (same initial-avatar pattern, just pass the bg color via CSS var)
     avatarHTML = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><rect width='40' height='40' fill='${encodeURIComponent(team.letterBg)}'/><text x='50%' y='50%' dominant-baseline='central' text-anchor='middle' fill='white' font-size='20' font-family='sans-serif'>${team.letter}</text></svg>`
   }
-  container.innerHTML = lbcFolderTemplate
+  container.innerHTML = _fix(lbcFolderTemplate)
     .replace('{{TEAM_NAME}}', team.name)
     .replace('{{TEAM_AVATAR}}', avatarHTML)
   wireHomeButton(container)
